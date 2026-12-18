@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana Simões (@Ana_depiladora_simoes) — Estética &amp; Depilação</title>
+  <style>
+    :root {
+      --bg-dark: #1d1812;
+      --bg-mid: #2b2218;
+      --card: #ffffff;
+      --sand: #e2d6b6;
+      --gold: #c08c3c;
+      --tan: #d0b183;
+      --amber: #e4c769;
+      --ink: #2b2620;
+      --muted: #665d52;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #3b2d1d 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      color: var(--ink);
+      padding: 20px 16px 90px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Camada de brilhos/luzes piscando no fundo */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8dc 0%, var(--amber) 45%, rgba(228, 199, 105, 0) 75%);
+      box-shadow: 0 0 12px var(--amber), 0 0 24px var(--gold);
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0;
+    }
+    .glow-orb {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(228, 199, 105, 0.22) 0%, rgba(192, 140, 60, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseOrb 6s ease-in-out infinite alternate;
+    }
+    .glow-orb.one { top: -80px; left: -60px; }
+    .glow-orb.two { bottom: -100px; right: -60px; animation-delay: 2.5s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.4); }
+      50% { opacity: 1; transform: scale(1.8); }
+    }
+    @keyframes pulseOrb {
+      0% { transform: scale(0.9); opacity: 0.55; }
+      100% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Animação em cascata */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shineSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.32s; }
+    .delay-4 { animation-delay: 0.44s; }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fffdf8 0%, var(--sand) 100%);
+      border: 1.5px solid var(--amber);
+      border-radius: 24px;
+      padding: 34px 24px 30px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35), 0 0 28px rgba(228, 199, 105, 0.25);
+      text-align: center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,248,220,0.55) 50%, rgba(255,255,255,0) 100%);
+      animation: shineSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Logo / foto */
+    .logo-ring {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--gold), var(--amber), #fff5cc, var(--gold));
+      box-shadow: 0 0 22px rgba(228, 199, 105, 0.6);
+      display: grid;
+      place-items: center;
+    }
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #2b2218;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    h1 { margin: 0 0 4px; font-size: 32px; letter-spacing: -0.5px; }
+    .handle { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+    .hero p { margin: 0 auto; max-width: 560px; color: var(--muted); font-size: 15px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--tan);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    .sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+
+    /* Cascata interativa */
+    .cascade { display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      border: 1px solid var(--tan);
+      border-radius: 14px;
+      background: #fcfbf8;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .step.open {
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(192, 140, 60, 0.16);
+      background: #ffffff;
+    }
+    .step-head {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    .step-title { display: flex; flex-direction: column; }
+    .step-title strong { font-size: 15px; }
+    .step-title small { font-size: 12px; color: var(--muted); }
+    .step-right { display: flex; align-items: center; gap: 10px; }
+    .price { font-weight: 700; color: var(--gold); font-size: 15px; white-space: nowrap; }
+    .arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .step.open .arrow { transform: rotate(180deg); background: var(--gold); color: #fff; }
+    .step-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease;
+      padding: 0 16px;
+    }
+    .step.open .step-body { max-height: 260px; padding: 0 16px 16px; }
+    .step-body p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .step-meta {
+      display: inline-block;
+      font-size: 12px;
+      background: var(--sand);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .step-cta {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .step-cta:hover { filter: brightness(0.95); }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .care-box {
+      border-left: 4px solid var(--gold);
+      background: #fcfbf8;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .care-box strong { display: block; color: var(--ink); margin-bottom: 4px; }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      text-align: left;
+      border: 1px solid var(--tan);
+      background: var(--sand);
+      color: var(--ink);
+      padding: 11px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .chip.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    label { display: block; font-size: 13.5px; font-weight: 600; margin: 14px 0 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--tan);
+      font-size: 15px;
+      font-family: inherit;
+      background: #fafafa;
+      color: var(--ink);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .dyn-section { animation: fadeSlideUp 0.35s ease; }
+    .hidden { display: none; }
+
+    button.send {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--gold), #d6a44a);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(192, 140, 60, 0.35);
+    }
+
+    .doubt-card {
+      background: linear-gradient(135deg, #2b2218 0%, #3d3123 100%);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+    .doubt-card h2 { color: var(--amber); margin-bottom: 6px; }
+    .doubt-card p { margin: 0 0 16px; font-size: 14px; color: #e6dfd5; }
+    .doubt-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .link-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--amber);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff8e7;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .foot { font-size: 12px; color: #d6c8ad; text-align: center; margin-top: 14px; }
+
+    .float-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: linear-gradient(90deg, var(--gold), var(--amber));
+      color: var(--ink);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb one"></div>
+  <div class="glow-orb two"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="wrap">
+    <section class="hero reveal delay-1">
+      <div class="logo-ring">
+        <div class="logo-inner" id="logoBox">
+          <img src="logo.png" alt="Logo Ana Simões" onerror="this.remove(); document.getElementById('logoBox').textContent='AS';" />
+        </div>
+      </div>
+      <span class="badge">Atendimento com hora marcada</span>
+      <h1>Ana Simões</h1>
+      <div class="handle">@Ana_depiladora_simoes</div>
+      <p>Depilação com cera quente e protocolos de clareamento. Toque em cada procedimento abaixo para ver os detalhes e agendar direto pelo WhatsApp.</p>
+    </section>
+
+    <section class="card reveal delay-2">
+      <h2>Nossos Procedimentos</h2>
+      <p class="sub">Clique para expandir em cascata e escolher o seu atendimento.</p>
+
+      <div class="cascade">
+        <div class="step open">
+          <button type="button" class="step-head">
+            <div class="step-title">
+              <strong>Axila (cera quente)</strong>
+              <small>Remoção desde a raiz</small>
+            </div>
+            <div class="step-right">
+              <span class="price">R$ 35</span>
+              <span class="arrow">▼</span>
+            </div>
+          </button>
+          <div class="step-body">
+            <span class="step-meta">Duração média: 20 min</span>
+            <p>Técnica com cera morna que remove o pelo pela raiz, reduzindo a frequência de crescimento e o aspecto áspero da lâmina.</p>
+            <button type="button" class="step-cta" data-opcao="1" data-area="Axila (cera quente) - R$ 35">Agendar axila</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <button type="button" class="step-head">
+            <div class="step-title">
+              <strong>Virilha completa</strong>
+              <small>Conforto e higiene</small>
+            </div>
+            <div class="step-right">
+              <span class="price">R$ 65</span>
+              <span class="arrow">▼</span>
+            </div>
+          </button>
+          <div class="step-body">
+            <span class="step-meta">Duração média: 35 min</span>
+            <p>Depilação completa da região íntima com técnica focada em conforto, higiene rigorosa e menor irritação pós-sessão.</p>
+            <button type="button" class="step-cta" data-opcao="1" data-area="Virilha completa - R$ 65">Agendar virilha</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <button type="button" class="step-head">
+            <div class="step-title">
+              <strong>Perna inteira</strong>
+              <small>Pele lisa por mais tempo</small>
+            </div>
+            <div class="step-right">
+              <span class="price">R$ 85</span>
+              <span class="arrow">▼</span>
+            </div>
+          </button>
+          <div class="step-body">
+            <span class="step-meta">Duração média: 50 min</span>
+            <p>Remoção completa de coxas, joelhos e panturrilhas com acabamento uniforme e toque macio prolongado.</p>
+            <button type="button" class="step-cta" data-opcao="1" data-area="Perna inteira - R$ 85">Agendar perna inteira</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <button type="button" class="step-head">
+            <div class="step-title">
+              <strong>Combo axila + virilha</strong>
+              <small>Pacote econômico</small>
+            </div>
+            <div class="step-right">
+              <span class="price">R$ 90</span>
+              <span class="arrow">▼</span>
+            </div>
+          </button>
+          <div class="step-body">
+            <span class="step-meta">Duração média: 55 min</span>
+            <p>As duas áreas mais procuradas em um único horário, otimizando seu tempo e oferecendo melhor custo-benefício.</p>
+            <button type="button" class="step-cta" data-opcao="1" data-area="Combo axila + virilha - R$ 90">Agendar combo</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <button type="button" class="step-head">
+            <div class="step-title">
+              <strong>Clareamento de pele</strong>
+              <small>Avaliação + sessão</small>
+            </div>
+            <div class="step-right">
+              <span class="price">R$ 120</span>
+              <span class="arrow">▼</span>
+            </div>
+          </button>
+          <div class="step-body">
+            <span class="step-meta">Requer triagem rápida</span>
+            <p>Protocolo para uniformizar o tom da pele (axilas ou virilha), respeitando sensibilidade e histórico de exposição solar.</p>
+            <button type="button" class="step-cta" data-opcao="2" data-regiao="Axila / virilha">Fazer triagem e agendar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="care-grid">
+        <div class="care-box">
+          <strong>Antes da sessão</strong>
+          Evite lâmina nos dias anteriores e informe uso de ácidos ou exposição solar recente.
+        </div>
+        <div class="care-box">
+          <strong>Depois da sessão (24h)</strong>
+          Prefira roupas leves e evite água muito quente, sauna e sol direto nas primeiras 24 horas.
+        </div>
+        <div class="care-box">
+          <strong>Horários e regras</strong>
+          Seg a Sex: 8h–18h · Sáb: 8h–12h. Remarcação ou cancelamento com 12h de antecedência.
+        </div>
+      </div>
+    </section>
+
+    <form class="card reveal delay-3" id="waForm">
+      <h2>Agendamento e Atendimento</h2>
+      <p class="sub">Selecione uma opção abaixo para enviar sua solicitação já formatada.</p>
+
+      <div class="chips" id="chips">
+        <button type="button" class="chip active" data-opcao="1">1 — Agendar depilação</button>
+        <button type="button" class="chip" data-opcao="2">2 — Clareamento e pele</button>
+        <button type="button" class="chip" data-opcao="3">3 — Valores e combos</button>
+        <button type="button" class="chip" data-opcao="4">4 — Localização e horários</button>
+        <button type="button" class="chip" data-opcao="5">5 — Remarcar ou cancelar</button>
+        <button type="button" class="chip" data-opcao="6">6 — Falar com atendente</button>
+      </div>
+
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" placeholder="Digite seu nome" required />
+
+      <div id="sec-1" class="dyn-section">
+        <label for="areaDepil">Área desejada</label>
+        <select id="areaDepil">
+          <option value="Axila (cera quente) - R$ 35">Axila — R$ 35</option>
+          <option value="Virilha completa - R$ 65">Virilha completa — R$ 65</option>
+          <option value="Perna inteira - R$ 85">Perna inteira — R$ 85</option>
+          <option value="Combo axila + virilha - R$ 90">Combo axila + virilha — R$ 90</option>
+        </select>
+        <div class="row-2">
+          <div>
+            <label for="diaDepil">Melhor dia da semana</label>
+            <input id="diaDepil" type="text" placeholder="Ex.: Quinta-feira" />
+          </div>
+          <div>
+            <label for="periodoDepil">Período</label>
+            <select id="periodoDepil">
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Fim de tarde">Fim de tarde</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sec-2" class="dyn-section hidden">
+        <label for="regiaoClar">Qual região te incomoda mais?</label>
+        <input id="regiaoClar" type="text" placeholder="Ex.: axila, virilha..." />
+        <div class="row-2">
+          <div>
+            <label for="solClar">Sol forte ou ácidos nos últimos 15 dias?</label>
+            <select id="solClar">
+              <option value="Não">Não</option>
+              <option value="Sim">Sim</option>
+              <option value="Não tenho certeza">Não tenho certeza</option>
+            </select>
+          </div>
+          <div>
+            <label for="alergiaClar">Alergia ou pele muito sensível?</label>
+            <select id="alergiaClar">
+              <option value="Não">Não</option>
+              <option value="Sim">Sim</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sec-5" class="dyn-section hidden">
+        <div class="row-2">
+          <div>
+            <label for="acaoHorario">O que você deseja fazer?</label>
+            <select id="acaoHorario">
+              <option value="Remarcar para outra data">Remarcar para outra data</option>
+              <option value="Cancelar horário">Cancelar horário</option>
+            </select>
+          </div>
+          <div>
+            <label for="horarioAtual">Dia e horário marcados</label>
+            <input id="horarioAtual" type="text" placeholder="Ex.: Sexta às 14h" />
+          </div>
+        </div>
+      </div>
+
+      <label for="obs">Observação ou dúvida (opcional)</label>
+      <textarea id="obs" placeholder="Escreva aqui se quiser detalhar algo..."></textarea>
+
+      <button class="send" type="submit">Continuar no WhatsApp</button>
+    </form>
+
+    <section class="doubt-card reveal delay-4">
+      <h2>Ficou com dúvida?</h2>
+      <p>Converse diretamente com uma atendente para tirar suas dúvidas sobre procedimentos, horários ou cuidados com a pele.</p>
+      <a class="doubt-btn" href="https://wa.me/5534991230392?text=Ol%C3%A1!%20Fiquei%20com%20d%C3%BAvida%20e%20gostaria%20de%20falar%20com%20uma%20atendente." target="_blank" rel="noopener">Falar com atendente</a>
+    </section>
+
+    <div class="actions-row">
+      <a class="link-btn" href="https://maps.app.goo.gl/vU4di4euzUuJMdGaA?g_st=ic" target="_blank" rel="noopener">Abrir localização no Google Maps</a>
+    </div>
+
+    <p class="foot">Ana Simões · @Ana_depiladora_simoes</p>
+  </div>
+
+  <a class="float-wa" href="https://wa.me/5534991230392?text=Ol%C3%A1!%20Fiquei%20com%20d%C3%BAvida%20e%20gostaria%20de%20falar%20com%20uma%20atendente." target="_blank" rel="noopener">Falar com atendente</a>
+
+  <script>
+    const WHATSAPP_CLINICA = "5534991230392";
+    const MAPS_LINK = "https://maps.app.goo.gl/vU4di4euzUuJMdGaA?g_st=ic";
+    let opcaoSelecionada = "1";
+
+    // Gera brilhos/luzes douradas piscando no fundo
+    const sparklesContainer = document.getElementById("sparkles");
+    for (let i = 0; i < 42; i++) {
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.setProperty("--dur", (2.2 + Math.random() * 3.8).toFixed(2) + "s");
+      s.style.setProperty("--delay", (Math.random() * 4).toFixed(2) + "s");
+      sparklesContainer.appendChild(s);
+    }
+
+    const titulos = {
+      "1": "1 - Agendar depilação (cera quente)",
+      "2": "2 - Clareamento e cuidados com a pele",
+      "3": "3 - Valores e combos",
+      "4": "4 - Localização e horários",
+      "5": "5 - Remarcar ou cancelar horário",
+      "6": "6 - Falar com atendente"
+    };
+
+    const sec1 = document.getElementById("sec-1");
+    const sec2 = document.getElementById("sec-2");
+    const sec5 = document.getElementById("sec-5");
+    const waForm = document.getElementById("waForm");
+
+    document.querySelectorAll(".step-head").forEach((head) => {
+      head.addEventListener("click", () => {
+        const step = head.parentElement;
+        const jaAberto = step.classList.contains("open");
+        document.querySelectorAll(".step").forEach((s) => s.classList.remove("open"));
+        if (!jaAberto) step.classList.add("open");
+      });
+    });
+
+    function selecionarOpcao(opcao) {
+      opcaoSelecionada = opcao;
+      document.querySelectorAll(".chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.opcao === opcao);
+      });
+      sec1.classList.toggle("hidden", opcao !== "1");
+      sec2.classList.toggle("hidden", opcao !== "2");
+      sec5.classList.toggle("hidden", opcao !== "5");
+    }
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => selecionarOpcao(btn.dataset.opcao));
+    });
+
+    document.querySelectorAll(".step-cta").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const opcao = btn.dataset.opcao;
+        selecionarOpcao(opcao);
+        if (opcao === "1" && btn.dataset.area) {
+          document.getElementById("areaDepil").value = btn.dataset.area;
+        }
+        if (opcao === "2" && btn.dataset.regiao) {
+          document.getElementById("regiaoClar").value = btn.dataset.regiao;
+        }
+        waForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    waForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const obs = document.getElementById("obs").value.trim();
+
+      let linhas = [
+        "Olá, Ana (@Ana_depiladora_simoes)!",
+        "Nome: " + nome,
+        "Assunto: " + titulos[opcaoSelecionada]
+      ];
+
+      if (opcaoSelecionada === "1") {
+        const area = document.getElementById("areaDepil").value;
+        const dia = document.getElementById("diaDepil").value.trim() || "A combinar";
+        const periodo = document.getElementById("periodoDepil").value;
+        linhas.push("Área: " + area, "Dia preferido: " + dia, "Período: " + periodo);
+      } else if (opcaoSelecionada === "2") {
+        const regiao = document.getElementById("regiaoClar").value.trim() || "A informar";
+        const sol = document.getElementById("solClar").value;
+        const alergia = document.getElementById("alergiaClar").value;
+        linhas.push("Região: " + regiao, "Sol/ácidos (15 dias): " + sol, "Alergia/sensibilidade: " + alergia);
+      } else if (opcaoSelecionada === "4") {
+        linhas.push("Localização: " + MAPS_LINK);
+      } else if (opcaoSelecionada === "5") {
+        const acao = document.getElementById("acaoHorario").value;
+        const horario = document.getElementById("horarioAtual").value.trim() || "A informar";
+        linhas.push("Solicitação: " + acao, "Horário atual: " + horario);
+      }
+
+      if (obs) linhas.push("Obs.: " + obs);
+
+      const url = "https://wa.me/" + WHATSAPP_CLINICA + "?text=" + encodeURIComponent(linhas.join("\n"));
+      window.open(url, "_blank", "noopener");
+    });
+
+    selecionarOpcao("1");
+  </script>
+</body>
+</html>
